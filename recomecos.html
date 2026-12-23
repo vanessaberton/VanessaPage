@@ -102,6 +102,8 @@ h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
 .confirmacao{text-align:center}
 .confirmacao .texto{font-family:'Fraunces',serif;font-size:1.5rem;line-height:1.4;margin-bottom:26px}
 .confirmacao .previa{font-family:'Karla',sans-serif;font-size:.85rem;color:var(--suave);margin-top:18px}
+.esgotado{text-align:center}
+.esgotado .texto{font-family:'Fraunces',serif;font-size:1.35rem;line-height:1.45;margin-bottom:26px;color:var(--suave)}
 .voltar{text-align:center;padding:56px 0}
 
 @media (max-width:860px){
@@ -128,7 +130,7 @@ h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
       <p class="sub">Uma tarde para desacelerar, cuidar de você e voltar para o presente.</p>
       <ul class="fatos"><li>Sábado, 16 de janeiro de 2027</li><li>Das 15h às 17h30</li><li>Espaço SerVida, Caxias do Sul</li></ul>
       <p class="preco">R$ 120 <small>investimento</small></p>
-      <a class="botao" href="#inscricao">Quero me inscrever</a>
+      <a class="botao" id="botao-topo" href="#inscricao">Quero me inscrever</a>
       <p class="seguro">Vagas limitadas. Evento para maiores de 18 anos.</p>
     </div>
   </div>
@@ -217,9 +219,15 @@ h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
       <div class="confirmacao" id="confirmacao" hidden tabindex="-1">
         <h2>Inscrição recebida!</h2>
         <p class="texto">Para garantir sua vaga, conclua o pagamento abaixo.</p>
-        <!-- Provisório: enquanto não houver link de pagamento, o botão abre o WhatsApp. Troque o href pelo link de pagamento da inscrição (por exemplo, o link da InfinitePay). -->
-        <a class="botao" id="botao-pagar" href="https://wa.me/message/D2G2XT4VXIV5L1" target="_blank" rel="noopener noreferrer">Pagar inscrição</a>
+        <!-- Link de pagamento da inscrição na loja da InfinitePay. -->
+        <a class="botao" id="botao-pagar" href="https://loja.infinitepay.io/vanessa-berton/dua8654-evento-recomecos" target="_blank" rel="noopener noreferrer">Pagar inscrição</a>
         <p class="previa" id="aviso-previa" hidden>Prévia: o formulário ainda não está ligado ao Formulário Google, então esta inscrição não foi salva.</p>
+      </div>
+
+      <div class="esgotado" id="esgotado" hidden tabindex="-1">
+        <h2>Vagas esgotadas</h2>
+        <p class="texto">Todas as vagas do Evento Recomeços foram preenchidas. Se quiser entrar na lista de espera, fale comigo pelo WhatsApp.</p>
+        <a class="botao" href="https://wa.me/message/D2G2XT4VXIV5L1" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
       </div>
     </div>
   </div>
@@ -247,6 +255,10 @@ var CONFIG = {
   ENTRY_EMAIL:       "entry.1982664255",
   ENTRY_IDADE:       "entry.758200933"
 };
+
+/* Endereço do script do Google que conta as vagas (limite de 20 inscrições).
+   Ele só devolve números: se ainda há vagas e quantas restam. */
+var URL_VAGAS = "[URL_VAGAS]";
 
 (function () {
   var form = document.getElementById("form-inscricao");
@@ -348,6 +360,27 @@ var CONFIG = {
     confirmacao.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  function consultarVagas() {
+    if (URL_VAGAS.indexOf("[") !== -1) return Promise.resolve({ aberto: true });
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+    return fetch(URL_VAGAS, { signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .finally(function () { clearTimeout(t); });
+  }
+
+  function mostrarEsgotado() {
+    form.hidden = true;
+    confirmacao.hidden = true;
+    var bloco = document.getElementById("esgotado");
+    bloco.hidden = false;
+    var topo = document.getElementById("botao-topo");
+    topo.textContent = "Vagas esgotadas";
+  }
+
+  // Ao abrir a página, confere se ainda há vagas.
+  consultarVagas().then(function (st) { if (st && st.aberto === false) mostrarEsgotado(); }).catch(function () {});
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     avisoEnvio.hidden = true;
@@ -370,6 +403,22 @@ var CONFIG = {
     botao.disabled = true;
     botao.textContent = "Enviando...";
 
+    function falhou() {
+      botao.disabled = false;
+      botao.textContent = "Enviar inscrição";
+      avisoEnvio.hidden = false;
+    }
+
+    consultarVagas().then(function (st) {
+      if (st && st.aberto === false) {
+        mostrarEsgotado();
+        document.getElementById("esgotado").focus();
+        return;
+      }
+      enviar();
+    }).catch(falhou);
+
+    function enviar() {
     var dados = new URLSearchParams();
     dados.append(CONFIG.ENTRY_NOME, campos.nome.value.trim());
     dados.append(CONFIG.ENTRY_TELEFONE, campos.telefone.value.trim());
@@ -378,11 +427,8 @@ var CONFIG = {
 
     fetch(CONFIG.URL_DO_FORMULARIO, { method: "POST", mode: "no-cors", body: dados })
       .then(function () { concluir(true); })
-      .catch(function () {
-        botao.disabled = false;
-        botao.textContent = "Enviar inscrição";
-        avisoEnvio.hidden = false;
-      });
+      .catch(falhou);
+    }
   });
 })();
 </script>
