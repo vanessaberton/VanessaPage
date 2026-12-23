@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evento Recomeços | Vanessa Berton</title>
+<meta name="description" content="Uma tarde para desacelerar, cuidar de você e voltar para o presente. Bate-papo com Vanessa Berton e aula de yoga com Fátima Ferreira. 16 de janeiro, em Caxias do Sul.">
+<meta property="og:title" content="Evento Recomeços | Vanessa Berton">
+<meta property="og:description" content="Uma tarde para desacelerar, cuidar de você e voltar para o presente. 16 de janeiro, das 15h às 17h30, no Espaço SerVida.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="evento-recomecos.jpg">
+<meta name="theme-color" content="#3B1F0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..500,100&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cafe:#3B1F0E;--marrom:#6B3A21;--caramelo:#A0673A;--dourado:#C9A87C;--bege:#E8D5B7;--creme:#F7F0E6;--papel:#FBF7F0;
+  --texto:#3B1F0E;--suave:#5E4636;--linha:#E6D9C6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Source Serif 4',Georgia,serif;font-size:1.075rem;line-height:1.7;color:var(--texto);background:var(--papel);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,.display{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:400;line-height:1.1;letter-spacing:-.01em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.estreito{width:min(700px,100% - 40px);margin-inline:auto}
+.ui{font-family:'Karla',system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--caramelo);outline-offset:3px;border-radius:4px}
+
+/* topo */
+.topo{background:var(--cafe);color:var(--creme)}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:16px}
+.marca-nome{font-family:'Fraunces',serif;font-size:1.35rem;text-decoration:none;color:var(--creme);display:flex;align-items:center;gap:10px}
+.marca-nome .vb{width:34px;height:34px;border:1px solid var(--dourado);border-radius:50%;display:grid;place-items:center;font-size:.9rem;color:var(--dourado);font-weight:500}
+.marca-nome,.topo nav a{white-space:nowrap}
+@media (max-width:480px){.topo nav{display:none}}
+.topo nav a{font-family:'Karla',sans-serif;font-size:.92rem;color:var(--bege);text-decoration:none;padding:10px 4px}
+.topo nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* botões */
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--caramelo);color:#fff;font-family:'Karla',sans-serif;font-weight:600;font-size:1rem;text-decoration:none;transition:background .2s}
+.botao:hover{background:var(--marrom)}
+.botao.claro{background:transparent;color:var(--cafe);box-shadow:inset 0 0 0 1.5px var(--cafe)}
+.botao.claro:hover{background:var(--cafe);color:var(--creme)}
+
+.rodape{background:var(--cafe);color:var(--bege);padding:44px 0;font-family:'Karla',sans-serif;font-size:.92rem}
+.rodape .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.rodape a{color:var(--creme);text-decoration:none}
+.rodape a:hover{text-decoration:underline;text-underline-offset:4px}
+.rodape .links{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+section{padding:88px 0}
+h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
+
+.abertura{background:var(--creme);padding:64px 0 80px}
+.abertura .wrap{display:grid;grid-template-columns:minmax(260px,440px) 1fr;gap:64px;align-items:center}
+.cartaz img{width:100%;height:auto;border-radius:6px;box-shadow:0 30px 60px -20px rgba(59,31,14,.35)}
+.abertura h1{font-size:clamp(2.6rem,5.6vw,4.4rem);margin-bottom:16px}
+.abertura .sub{font-size:1.25rem;line-height:1.5;color:var(--suave);margin-bottom:24px;max-width:34ch}
+.fatos{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;font-family:'Karla',sans-serif;font-size:.95rem;color:var(--marrom);margin-bottom:30px}
+.fatos li{display:flex;align-items:center;gap:8px}
+.fatos li::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--caramelo)}
+.preco{font-family:'Fraunces',serif;font-size:2.8rem;line-height:1;margin-bottom:20px}
+.preco small{font-family:'Karla',sans-serif;font-size:.95rem;color:var(--suave);margin-left:8px}
+.seguro{font-family:'Karla',sans-serif;font-size:.9rem;color:var(--suave);margin-top:14px}
+
+.programa{background:#fff;border-block:1px solid var(--linha)}
+.ferramentas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 48px;border-top:1px solid var(--linha);margin-top:20px}
+.ferramenta{padding:26px 0;border-bottom:1px solid var(--linha)}
+.ferramenta .tempo{font-family:'Karla',sans-serif;font-weight:600;font-size:.95rem;color:var(--caramelo);text-transform:uppercase;letter-spacing:.04em}
+.ferramenta h3{font-size:1.6rem;margin:4px 0 4px}
+.ferramenta .tema{font-family:'Fraunces',serif;font-style:italic;color:var(--marrom);margin-bottom:8px}
+.ferramenta p{color:var(--suave);font-size:1rem;line-height:1.6}
+
+.itens{list-style:none;margin-top:10px}
+.itens li{display:grid;grid-template-columns:22px 150px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.itens li::before{content:"";width:12px;height:12px;margin-top:9px;border-radius:50%;border:1.6px solid var(--caramelo)}
+.itens b{font-family:'Karla',sans-serif;font-weight:600;color:var(--cafe)}
+.itens span{color:var(--suave)}
+.parceiros{font-family:'Karla',sans-serif;color:var(--suave);margin-top:28px;font-size:.95rem}
+
+/* inscrição */
+.inscricao{background:var(--creme)}
+.caixa{max-width:640px;margin:auto;background:#fff;border:1px solid var(--linha);border-radius:28px;padding:48px 40px}
+.caixa h2{text-align:center}
+.caixa .intro{text-align:center;color:var(--suave);margin-bottom:30px}
+.campo{margin-bottom:22px}
+.campo label{display:block;font-family:'Karla',sans-serif;font-weight:600;font-size:.98rem;margin-bottom:6px;color:var(--cafe)}
+.campo input{width:100%;min-height:50px;padding:10px 16px;font:inherit;font-size:1rem;color:var(--texto);background:var(--papel);border:1.5px solid var(--linha);border-radius:12px;transition:border-color .2s}
+.campo input:focus{outline:none;border-color:var(--caramelo)}
+.campo input[aria-invalid="true"]{border-color:#A3341F}
+.erro{font-family:'Karla',sans-serif;font-size:.9rem;color:#A3341F;margin-top:6px;min-height:0}
+.erro:empty{display:none}
+.campo label.consentimento{display:grid;font-weight:400;font-size:.95rem;color:var(--suave);margin-bottom:0;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+.consentimento input{width:20px;height:20px;margin-top:2px;accent-color:var(--caramelo)}
+.consentimento a{color:var(--caramelo)}
+.armadilha{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.enviar{width:100%;border:0;cursor:pointer;margin-top:8px}
+.enviar:disabled{opacity:.7;cursor:wait}
+.aviso-envio{font-family:'Karla',sans-serif;font-size:.95rem;color:#A3341F;margin-top:16px;text-align:center}
+.aviso-envio a{color:var(--caramelo)}
+.confirmacao{text-align:center}
+.confirmacao .texto{font-family:'Fraunces',serif;font-size:1.5rem;line-height:1.4;margin-bottom:26px}
+.confirmacao .previa{font-family:'Karla',sans-serif;font-size:.85rem;color:var(--suave);margin-top:18px}
+.voltar{text-align:center;padding:56px 0}
+
+@media (max-width:860px){
+  section{padding:60px 0}
+  .abertura .wrap{grid-template-columns:1fr;gap:36px}
+  .cartaz{max-width:420px;margin:0 auto;width:100%}
+  .itens li{grid-template-columns:22px 1fr}
+  .itens span{grid-column:2}
+  .caixa{padding:36px 22px;border-radius:20px}
+}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca-nome" href="./"><span class="vb" aria-hidden="true">VB</span>Vanessa Berton</a>
+  <nav aria-label="Principal"><a href="./">Voltar ao início</a></nav>
+</div></header>
+<main>
+<section class="abertura">
+  <div class="wrap">
+    <div class="cartaz"><img src="evento-recomecos.jpg" alt="Cartaz do Evento Recomeços: foto de Vanessa Berton e Fátima Ferreira lado a lado, sorrindo, com as informações do evento. Bate-papo com Vanessa Berton e aula de yoga com Fátima Ferreira, 16 de janeiro, das 15h às 17h30, no Espaço SerVida, em Caxias do Sul. Investimento de R$ 120." width="896" height="1120"></div>
+    <div>
+      <h1>Evento Recomeços</h1>
+      <p class="sub">Uma tarde para desacelerar, cuidar de você e voltar para o presente.</p>
+      <ul class="fatos"><li>Sábado, 16 de janeiro de 2027</li><li>Das 15h às 17h30</li><li>Espaço SerVida, Caxias do Sul</li></ul>
+      <p class="preco">R$ 120 <small>investimento</small></p>
+      <a class="botao" href="#inscricao">Quero me inscrever</a>
+      <p class="seguro">Vagas limitadas. Evento para maiores de 18 anos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="programa">
+  <div class="wrap">
+    <h2>Programação</h2>
+    <div class="ferramentas">
+      <div class="ferramenta">
+        <p class="tempo">Bate-papo</p>
+        <h3>Com Vanessa Berton</h3>
+        <p class="tema">"Do piloto automático à presença"</p>
+        <p>Um momento para recomeçarmos juntas e colocarmos no papel as metas para o novo ano.</p>
+      </div>
+      <div class="ferramenta">
+        <p class="tempo">Aula de yoga</p>
+        <h3>Com Fátima Ferreira</h3>
+        <p>Um momento para respirar, soltar o corpo e acalmar a mente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="estreito">
+    <h2>Informações</h2>
+    <ul class="itens">
+      <li><b>Data</b><span>Sábado, 16 de janeiro de 2027</span></li>
+      <li><b>Horário</b><span>Das 15h às 17h30</span></li>
+      <li><b>Local</b><span>Espaço SerVida, Rua Ernesto Alves, 1261, sala B, Centro, Caxias do Sul</span></li>
+      <li><b>Coffee break</b><span>Oferecido pela Divina Terra</span></li>
+      <li><b>Surpresas</b><span>Sorteio de brindes e surpresas</span></li>
+      <li><b>Investimento</b><span>R$ 120. Vagas limitadas.</span></li>
+      <li><b>Público</b><span>Evento para maiores de 18 anos</span></li>
+    </ul>
+    <p class="parceiros">Parceiros: Fátima Ferreira, SerVida e Dra. Juliana Valadão.</p>
+  </div>
+</section>
+
+<section class="inscricao" id="inscricao">
+  <div class="wrap">
+    <div class="caixa">
+      <form id="form-inscricao" novalidate>
+        <h2>Inscrição</h2>
+        <p class="intro">Preencha seus dados para garantir sua vaga.</p>
+
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" aria-describedby="erro-nome" required>
+          <p class="erro" id="erro-nome" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone (WhatsApp)</label>
+          <input id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(54) 99999-9999" maxlength="15" aria-describedby="erro-telefone" required>
+          <p class="erro" id="erro-telefone" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="erro-email" required>
+          <p class="erro" id="erro-email" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="idade">Idade</label>
+          <input id="idade" name="idade" type="text" inputmode="numeric" maxlength="3" aria-describedby="erro-idade" required>
+          <p class="erro" id="erro-idade" aria-live="polite"></p>
+        </div>
+
+        <div class="armadilha" aria-hidden="true">
+          <label for="site">Não preencha este campo</label>
+          <input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="campo">
+          <label class="consentimento" for="consentimento"><input id="consentimento" name="consentimento" type="checkbox" aria-describedby="erro-consentimento" required>
+            <span>Autorizo o uso dos meus dados para contato sobre este evento. <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
+          <p class="erro" id="erro-consentimento" aria-live="polite"></p>
+        </div>
+
+        <button class="botao enviar" type="submit" id="botao-enviar">Enviar inscrição</button>
+        <p class="aviso-envio" id="aviso-envio" aria-live="polite" hidden>Não foi possível enviar agora. Tente de novo ou fale comigo pelo <a href="https://wa.me/message/D2G2XT4VXIV5L1" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+      </form>
+
+      <div class="confirmacao" id="confirmacao" hidden tabindex="-1">
+        <h2>Inscrição recebida!</h2>
+        <p class="texto">Para garantir sua vaga, conclua o pagamento abaixo.</p>
+        <!-- Provisório: enquanto não houver link de pagamento, o botão abre o WhatsApp. Troque o href pelo link de pagamento da inscrição (por exemplo, o link da InfinitePay). -->
+        <a class="botao" id="botao-pagar" href="https://wa.me/message/D2G2XT4VXIV5L1" target="_blank" rel="noopener noreferrer">Pagar inscrição</a>
+        <p class="previa" id="aviso-previa" hidden>Prévia: o formulário ainda não está ligado ao Formulário Google, então esta inscrição não foi salva.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="voltar"><a class="botao claro" href="index.html">Voltar ao início</a></div>
+</main>
+<footer class="rodape"><div class="wrap">
+  <span>© 2026 Vanessa Berton dos Santos</span>
+  <span class="links"><a href="https://www.instagram.com/vanessabertonn/" target="_blank" rel="noopener noreferrer">@vanessabertonn</a><a href="privacidade.html">Política de privacidade</a></span>
+</div></footer>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO DO FORMULÁRIO GOOGLE
+   Troque os quatro marcadores entre colchetes pelos dados do seu
+   Formulário Google (o passo a passo está no guia de instalação):
+   - URL_DO_FORMULARIO: o endereço que termina em /formResponse
+   - ENTRY_...: o código de cada campo, no formato entry.123456789
+   ===================================================================== */
+var CONFIG = {
+  URL_DO_FORMULARIO: "https://docs.google.com/forms/d/e/1FAIpQLSeOGxSPDUv88vxhxy6EoPq4YVmonyKfvDUdzsgEAdO1-fwqiw/formResponse",
+  ENTRY_NOME:        "entry.1868448978",
+  ENTRY_TELEFONE:    "entry.729869753",
+  ENTRY_EMAIL:       "entry.1982664255",
+  ENTRY_IDADE:       "entry.758200933"
+};
+
+(function () {
+  var form = document.getElementById("form-inscricao");
+  var campos = {
+    nome: document.getElementById("nome"),
+    telefone: document.getElementById("telefone"),
+    email: document.getElementById("email"),
+    idade: document.getElementById("idade"),
+    consentimento: document.getElementById("consentimento")
+  };
+  var armadilha = document.getElementById("site");
+  var botao = document.getElementById("botao-enviar");
+  var avisoEnvio = document.getElementById("aviso-envio");
+  var confirmacao = document.getElementById("confirmacao");
+
+  function digitos(v) { return v.replace(/\D/g, ""); }
+
+  function formatarTelefone(v) {
+    var d = digitos(v).slice(0, 11);
+    if (d.length <= 2) return d.length ? "(" + d : "";
+    var ddd = "(" + d.slice(0, 2) + ") ";
+    var resto = d.slice(2);
+    if (d.length <= 6) return ddd + resto;
+    if (d.length <= 10) return ddd + resto.slice(0, 4) + "-" + resto.slice(4);
+    return ddd + resto.slice(0, 5) + "-" + resto.slice(5);
+  }
+
+  campos.telefone.addEventListener("input", function () {
+    campos.telefone.value = formatarTelefone(campos.telefone.value);
+  });
+  campos.idade.addEventListener("input", function () {
+    campos.idade.value = digitos(campos.idade.value).slice(0, 3);
+  });
+
+  var regras = {
+    nome: function (v) {
+      var partes = v.trim().split(/\s+/).filter(function (p) { return p.length >= 2; });
+      if (!v.trim()) return "Informe seu nome completo.";
+      if (partes.length < 2) return "Informe nome e sobrenome.";
+      return "";
+    },
+    telefone: function (v) {
+      var n = digitos(v).length;
+      if (!n) return "Informe seu telefone com DDD.";
+      if (n < 10 || n > 11) return "Informe o telefone completo, com DDD. Exemplo: (54) 99999-9999.";
+      return "";
+    },
+    email: function (v) {
+      if (!v.trim()) return "Informe seu e-mail.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return "Informe um e-mail válido. Exemplo: nome@email.com.";
+      return "";
+    },
+    idade: function (v) {
+      if (!v.trim()) return "Informe sua idade.";
+      var n = parseInt(v, 10);
+      if (n < 18) return "Este evento é para maiores de 18 anos.";
+      if (n > 120) return "Informe uma idade válida.";
+      return "";
+    },
+    consentimento: function (_, el) {
+      return el.checked ? "" : "Marque a caixa para autorizar o contato sobre o evento.";
+    }
+  };
+
+  function mostrarErro(nome, msg) {
+    var el = campos[nome];
+    document.getElementById("erro-" + nome).textContent = msg;
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+
+  function validar(nome) {
+    var el = campos[nome];
+    var msg = regras[nome](el.value || "", el);
+    mostrarErro(nome, msg);
+    return !msg;
+  }
+
+  Object.keys(campos).forEach(function (nome) {
+    var evento = nome === "consentimento" ? "change" : "input";
+    campos[nome].addEventListener(evento, function () {
+      if (campos[nome].getAttribute("aria-invalid") === "true") validar(nome);
+    });
+    if (nome !== "consentimento") {
+      campos[nome].addEventListener("blur", function () {
+        if (campos[nome].value) validar(nome);
+      });
+    }
+  });
+
+  function configurado() {
+    return Object.keys(CONFIG).every(function (k) { return CONFIG[k].indexOf("[") === -1; });
+  }
+
+  function concluir(salvou) {
+    form.hidden = true;
+    document.getElementById("aviso-previa").hidden = salvou;
+    confirmacao.hidden = false;
+    confirmacao.focus();
+    confirmacao.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    avisoEnvio.hidden = true;
+
+    var ok = true, primeiro = null;
+    Object.keys(campos).forEach(function (nome) {
+      if (!validar(nome)) { ok = false; if (!primeiro) primeiro = campos[nome]; }
+    });
+    if (!ok) { primeiro.focus(); return; }
+
+    // Campo invisível preenchido: é um robô. Não envia nada.
+    if (armadilha.value) { concluir(true); return; }
+
+    if (!configurado()) {
+      console.warn("Formulário ainda não configurado: troque os marcadores em CONFIG.");
+      concluir(false);
+      return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+
+    var dados = new URLSearchParams();
+    dados.append(CONFIG.ENTRY_NOME, campos.nome.value.trim());
+    dados.append(CONFIG.ENTRY_TELEFONE, campos.telefone.value.trim());
+    dados.append(CONFIG.ENTRY_EMAIL, campos.email.value.trim());
+    dados.append(CONFIG.ENTRY_IDADE, campos.idade.value.trim());
+
+    fetch(CONFIG.URL_DO_FORMULARIO, { method: "POST", mode: "no-cors", body: dados })
+      .then(function () { concluir(true); })
+      .catch(function () {
+        botao.disabled = false;
+        botao.textContent = "Enviar inscrição";
+        avisoEnvio.hidden = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>
