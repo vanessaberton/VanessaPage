@@ -77,6 +77,7 @@ h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
 .itens li::before{content:"";width:12px;height:12px;margin-top:9px;border-radius:50%;border:1.6px solid var(--caramelo)}
 .itens b{font-family:'Karla',sans-serif;font-weight:600;color:var(--cafe)}
 .itens span{color:var(--suave)}
+.itens a{color:var(--caramelo);font-weight:600}
 .parceiros{font-family:'Karla',sans-serif;color:var(--suave);margin-top:28px;font-size:.95rem}
 
 /* inscrição */
@@ -104,6 +105,11 @@ h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
 .confirmacao .previa{font-family:'Karla',sans-serif;font-size:.85rem;color:var(--suave);margin-top:18px}
 .esgotado{text-align:center}
 .esgotado .texto{font-family:'Fraunces',serif;font-size:1.35rem;line-height:1.45;margin-bottom:26px;color:var(--suave)}
+.aviso-confirma{background:#fff;border:1.5px solid var(--caramelo);border-left:6px solid var(--caramelo);border-radius:14px;padding:16px 18px;margin-top:22px;font-family:'Karla',sans-serif;font-size:1rem;line-height:1.5;color:var(--cafe);max-width:520px}
+.aviso-confirma b{color:var(--cafe)}
+.aviso-confirma a{color:var(--caramelo);font-weight:600}
+.caixa .aviso-confirma{margin:0 auto 28px;text-align:left}
+.confirmacao .aviso-confirma{margin:26px auto 0;text-align:left}
 .voltar{text-align:center;padding:56px 0}
 
 @media (max-width:860px){
@@ -132,6 +138,7 @@ h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
       <p class="preco">R$ 120 <small>investimento</small></p>
       <a class="botao" id="botao-topo" href="#inscricao">Quero me inscrever</a>
       <p class="seguro">Vagas limitadas. Evento para maiores de 18 anos.</p>
+      <p class="aviso-confirma"><b>Importante:</b> a participação só é confirmada após o pagamento e o envio do comprovante pelo WhatsApp <a href="https://wa.me/message/D2G2XT4VXIV5L1" target="_blank" rel="noopener noreferrer">(54) 99158-3636</a>.</p>
     </div>
   </div>
 </section>
@@ -165,6 +172,7 @@ h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
       <li><b>Coffee break</b><span>Com sorteio de brindes e surpresas</span></li>
       <li><b>Investimento</b><span>R$ 120. Vagas limitadas.</span></li>
       <li><b>Público</b><span>Evento para maiores de 18 anos</span></li>
+      <li><b>Confirmação</b><span>Após o pagamento e o envio do comprovante pelo WhatsApp <a href="https://wa.me/message/D2G2XT4VXIV5L1" target="_blank" rel="noopener noreferrer">(54) 99158-3636</a></span></li>
     </ul>
     <p class="parceiros">Realização: Vanessa Berton, Fátima Ferreira e SerVida. Apoio: Divina Terra e Dra. Juliana Valadão.</p>
   </div>
@@ -175,7 +183,8 @@ h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
     <div class="caixa">
       <form id="form-inscricao" novalidate>
         <h2>Inscrição</h2>
-        <p class="intro">Preencha seus dados para garantir sua vaga.</p>
+        <p class="intro">Preencha seus dados para fazer sua inscrição.</p>
+        <p class="aviso-confirma"><b>Importante:</b> a participação só é confirmada após o pagamento e o envio do comprovante pelo WhatsApp <a href="https://wa.me/message/D2G2XT4VXIV5L1" target="_blank" rel="noopener noreferrer">(54) 99158-3636</a>.</p>
 
         <div class="campo">
           <label for="nome">Nome completo</label>
@@ -221,6 +230,7 @@ h2{font-size:clamp(2rem,4.2vw,2.8rem);margin-bottom:18px}
         <p class="texto">Para garantir sua vaga, conclua o pagamento abaixo.</p>
         <!-- Link de pagamento da inscrição na loja da InfinitePay. -->
         <a class="botao" id="botao-pagar" href="https://loja.infinitepay.io/vanessa-berton/dua8654-evento-recomecos" target="_blank" rel="noopener noreferrer">Pagar inscrição</a>
+        <p class="aviso-confirma"><b>Depois de pagar:</b> envie o comprovante pelo WhatsApp <a href="https://wa.me/message/D2G2XT4VXIV5L1" target="_blank" rel="noopener noreferrer">(54) 99158-3636</a>. Sua participação só é confirmada depois disso.</p>
         <p class="previa" id="aviso-previa" hidden>Prévia: o formulário ainda não está ligado ao Formulário Google, então esta inscrição não foi salva.</p>
       </div>
 
